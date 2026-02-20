@@ -21,4 +21,9 @@ public class AccountOrgController {
             @RequestBody AccountOrgDto accountOrgDto) {
     return new ResponseEntity<>(accountOrgService.createAccountOrg(accountOrgDto),HttpStatus.CREATED);
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<AccountOrgDto> getAccountOrg(@PathVariable Long id){
+        return ResponseEntity.ok(accountOrgService.getAccountDto(id));
+    }
 }

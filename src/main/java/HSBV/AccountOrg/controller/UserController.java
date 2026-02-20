@@ -1,10 +1,14 @@
 package HSBV.AccountOrg.controller;
 
+import HSBV.AccountOrg.dto.AccountOrgDto;
 import HSBV.AccountOrg.entity.Greeting;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import HSBV.AccountOrg.service.MathService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
 import java.util.concurrent.atomic.AtomicLong;
+
+import static HSBV.AccountOrg.converter.NumberConverter.isNumeric;
 
 
 @RestController
@@ -13,6 +17,8 @@ public class UserController {
 
     public static final String template = "Hello, %s!";
     private final AtomicLong counter = new AtomicLong();
+
+    private static MathService mathService;
 
     String item = "Coffee";
     double price = 2.50;
@@ -37,4 +43,13 @@ public class UserController {
     ){
         return new Greeting(counter.incrementAndGet(), lambda);
     }
-}
+
+    @RequestMapping("/math/sum/{num1}/{num2}")
+    public Double sum(
+            @PathVariable(name = "num1") String num1,
+            @PathVariable(name = "num2" String num2) throws Exception {
+        if (!isNumeric(num1) || !isNumeric(num2)) throw  new IllegalArgumentException("PON UN NUMERO WEY")
+
+        return MathService
+    }
+
